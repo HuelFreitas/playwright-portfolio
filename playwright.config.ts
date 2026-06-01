@@ -13,7 +13,8 @@ export default defineConfig({
   ],
   use: {
     baseURL: 'https://playwright.dev',
-    trace: 'on-first-retry'
+    trace: 'on-first-retry',
+    viewport: { width: 1280, height: 720 }
   },
   snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}{ext}',
   projects: [

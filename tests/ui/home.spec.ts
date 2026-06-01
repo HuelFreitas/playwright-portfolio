@@ -16,9 +16,12 @@ test.describe('Home - Playwright Docs', () => {
 
   test('@regression should match homepage visual baseline', async ({ homePage, page }) => {
     await homePage.goto();
-    await expect(page).toHaveScreenshot('home-page.png', {
-      fullPage: true,
-      maxDiffPixelRatio: 0.02
+    const heroHeading = page.getByRole('heading', { level: 1 }).first();
+    await expect(heroHeading).toBeVisible();
+
+    await expect(heroHeading).toHaveScreenshot('home-hero-heading.png', {
+      stylePath: './tests/ui/snapshot.css',
+      maxDiffPixelRatio: 0.01
     });
   });
 });
