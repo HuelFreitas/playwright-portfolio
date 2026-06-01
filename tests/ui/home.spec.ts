@@ -15,6 +15,8 @@ test.describe('Home - Playwright Docs', () => {
   });
 
   test('@regression should match homepage visual baseline', async ({ homePage, page }) => {
+    test.skip(!!process.env.CI, 'Visual snapshot baseline is maintained locally (macOS) and skipped on CI Linux to avoid rendering false positives.');
+
     await homePage.goto();
     const heroHeading = page.getByRole('heading', { level: 1 }).first();
     await expect(heroHeading).toBeVisible();
